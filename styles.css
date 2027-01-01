@@ -986,20 +986,6 @@ h3 {
   text-align: center;
 }
 
-#recital h2 {
-  margin-bottom: 0;
-  word-break: keep-all;
-  text-wrap: balance;
-}
-
-.recital-lead {
-  margin: 14px 0 clamp(24px, 4vw, 38px);
-  color: var(--muted);
-  font-size: 1.06rem;
-  line-height: 1.8;
-  word-break: keep-all;
-}
-
 .recital-player {
   position: relative;
   /* 항상 16:9를 유지하고, 플레이어가 화면 높이를 넘지 않게 너비로 제한 */
