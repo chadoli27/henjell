@@ -612,6 +612,28 @@
             </div>
           </div>
         </div>
+
+        <!-- 발표회 영상: 누르면 유튜브 플레이어로 바뀜. 영상을 바꿀 때는 href와 data-recital-video의 영상 ID를 함께 수정 -->
+        <div class="activity-group" id="recital">
+          <h2>무대 위에서 반짝인 우리 아이들</h2>
+          <p class="recital-lead">난타와 바이올린, 발레와 율동까지. 아이들이 함께 준비한 발표회를 8분 영상에 담았습니다.</p>
+          <div class="recital-player">
+            <a
+              class="recital-poster"
+              href="https://www.youtube.com/watch?v=ENcMQeyMD28"
+              target="_blank"
+              rel="noopener"
+              data-recital-video="ENcMQeyMD28"
+              aria-label="헨젤과 그레텔 발표회 영상 재생 (8분)"
+            >
+              <img src="media/recital/poster.webp" width="1600" height="900" alt="발표회 무대에서 보라색 응원술을 들고 노래하며 율동하는 아이들" decoding="async" loading="lazy">
+              <span class="recital-play" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.9-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2z"/></svg>
+              </span>
+              <span class="recital-label" aria-hidden="true">발표회 영상 보기 · 8분</span>
+            </a>
+          </div>
+        </div>
       </section>
 
       <!-- ── 포토 브레이크 ── -->
@@ -1134,6 +1156,32 @@
             );
           }
         }
+      }
+
+      // ── 발표회 영상: 누를 때만 유튜브 플레이어를 불러옴 ──
+      const recitalPoster = document.querySelector("[data-recital-video]");
+
+      // 파일을 직접 연 경우(file:)에는 유튜브가 재생을 막으므로 링크로 새 창에서 열림
+      if (recitalPoster && window.location.protocol !== "file:") {
+        recitalPoster.addEventListener("click", (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) {
+            return;
+          }
+
+          event.preventDefault();
+
+          const player = document.createElement("iframe");
+          player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(recitalPoster.dataset.recitalVideo)}?autoplay=1&playsinline=1&rel=0`;
+          player.title = "헨젤과 그레텔 발표회 영상";
+          player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+          player.allowFullscreen = true;
+          player.referrerPolicy = "strict-origin-when-cross-origin";
+
+          recitalPoster.parentElement.append(player);
+          recitalPoster.hidden = true;
+          player.focus();
+          trackEvent("recital_video_play");
+        });
       }
 
       const programGalleryModal = document.querySelector("[data-program-modal]");
